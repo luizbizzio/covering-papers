@@ -2,6 +2,8 @@
 
 Luiz Bizzio, version 2.2, 30 December 2026. DOI [10.5281/zenodo.25772396](https://doi.org/10.5281/zenodo.25772396); all versions [10.5281/zenodo.25700343](https://doi.org/10.5281/zenodo.25700343). Zenodo has the version of record; the nine files of that record are here byte for byte.
 
+Also on Hexagon: [hexagon:2612.11971](https://hexagonmath.org/2612.11971), version 1, 30 December 2026. It has the same LaTeX source; its PDF was compiled by Hexagon.
+
 ## The results
 
 - **Theorem 1.1.** For every integer q ≥ 3, C(q³+q², q²+q, 3) ≥ q³+q²+q+1, with equality when q is a prime power.

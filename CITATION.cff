@@ -9,6 +9,10 @@ authors:
 version: "2.2"
 date-released: "2026-12-30"
 doi: "10.5281/zenodo.25772396"
+identifiers:
+  - type: url
+    value: "https://hexagonmath.org/2612.11971"
+    description: "Also on Hexagon: hexagon:2612.11971, version 1, 30 December 2026, with the same LaTeX source; its PDF was compiled by Hexagon"
 license:
   - CC-BY-4.0
   - MIT

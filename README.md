@@ -8,7 +8,7 @@ Papers by Luiz Bizzio on covering designs, with their formal proofs and check pr
 
 | Paper | Result | Version and date | DOI |
 |---|---|---|---|
-| [Two families of triple covering numbers from PG(3,q)](triple-coverings-pg3q/) | For every integer q ≥ 3, C(q³+q², q²+q, 3) and C(q³+q²+q, q²+q+1, 3) are at least q³+q²+q+1, with equality when q is a prime power; with a proof in Lean 4. | 2.2, 30 December 2026 | [10.5281/zenodo.25772396](https://doi.org/10.5281/zenodo.25772396) |
+| [Two families of triple covering numbers from PG(3,q)](triple-coverings-pg3q/) | For every integer q ≥ 3, C(q³+q², q²+q, 3) and C(q³+q²+q, q²+q+1, 3) are at least q³+q²+q+1, with equality when q is a prime power; with a proof in Lean 4. | 2.2, 30 December 2026 | [10.5281/zenodo.25772396](https://doi.org/10.5281/zenodo.25772396); also on Hexagon, [hexagon:2612.11971](https://hexagonmath.org/2612.11971) |
 
 **Zenodo has the published version of record.** The files here are byte for byte the files of the Zenodo record; each folder has a `SHA256SUMS` file. The DOI of version 2.2 is [10.5281/zenodo.25772396](https://doi.org/10.5281/zenodo.25772396); the DOI for all versions, [10.5281/zenodo.25700343](https://doi.org/10.5281/zenodo.25700343), always opens the latest one.
 
