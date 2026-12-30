@@ -1,0 +1,47 @@
+% bizziopaper.sty -- common style for the papers of Luiz Bizzio.
+% Layout of the author's working papers (amsart, 11pt, A4). Use with
+%   \documentclass[11pt,a4paper]{amsart}
+%   \usepackage{bizziopaper}
+% SPDX-License-Identifier: MIT
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{bizziopaper}[2026/12/27 v1.0 Common paper style of Luiz Bizzio]
+
+% Page layout
+\RequirePackage[margin=30mm,includeheadfoot,headsep=6mm]{geometry}
+\RequirePackage{amssymb,amsmath,amsthm}
+\RequirePackage{enumitem}
+\RequirePackage{booktabs}
+\RequirePackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+% Theorem styles: numbered within sections, one shared counter
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+
+% Notation
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\GF}{\mathrm{GF}}
+
+% Title and author block: \paperauthor after \title; the address appears at the end (amsart)
+\newcommand{\paperauthor}{%
+  \author{Luiz Bizzio}%
+  \address{Independent Researcher. ORCID 0009-0007-3653-0926}%
+  \hypersetup{pdfauthor={Luiz Bizzio}}}
+
+% Closing sections, always in this order: Checks, Open questions, Use of AI, Licence, References.
+% All four are numbered sections; the references follow without a number.
+\newcommand{\aisection}{\section{Use of AI}}
+\newcommand{\licencesection}{\section{Licence}}
+% References: \bibliographystyle{amsplain} with BibTeX, or a thebibliography list in the same form.

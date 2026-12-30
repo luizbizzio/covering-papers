@@ -1,0 +1,4 @@
+# The published files must keep their exact bytes after a clone, so that SHA256SUMS holds.
+# No line-ending conversion anywhere. (triple-coverings-pg3q/lean has its own .gitattributes, from the
+# published zip; all its files already end lines with LF, so it changes no byte.)
+* -text

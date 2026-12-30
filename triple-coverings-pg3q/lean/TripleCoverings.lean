@@ -1,0 +1,8 @@
+import TripleCoverings.Statement
+import TripleCoverings.StatementChecks
+import TripleCoverings.Statement2
+import TripleCoverings.ApprovedStatement
+import TripleCoverings.ApprovedStatement2
+import TripleCoverings.Theorems
+import TripleCoverings.Variants
+import TripleCoverings.Axioms

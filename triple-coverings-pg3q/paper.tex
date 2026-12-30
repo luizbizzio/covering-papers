@@ -1,0 +1,412 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{bizziopaper}
+
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+
+\title{Two families of triple covering numbers from $\PG(3,q)$}
+\paperauthor
+\date{Version 2.2, 30 December 2026}
+\subjclass[2020]{Primary 05B40; Secondary 51E20}
+\hypersetup{pdftitle={Two families of triple covering numbers from PG(3,q)}}
+
+\begin{document}
+\begin{abstract}
+For every integer $q\ge 3$ we show that every family of $(q^2+q)$-subsets of a $(q^3+q^2)$-set, and every family of $(q^2+q+1)$-subsets of a $(q^3+q^2+q)$-set, such that every $3$-subset lies in a member has at least $q^3+q^2+q+1$ members. In both cases this exceeds the Schönheim bound by one. For prime powers $q$ both bounds are attained by the classical constructions from the planes of $\PG(3,q)$, with the points of a line or a single point removed, so $C(q^3+q^2,q^2+q,3)=C(q^3+q^2+q,q^2+q+1,3)=q^3+q^2+q+1$; for $q=3$ and $q=4$ this gives $C(36,12,3)=C(39,13,3)=40$ and $C(80,20,3)=C(84,21,3)=85$. For $q\ge4$ the second result was stated earlier, in a draft by James Sealtiel. The first proof counts the intersections of pairs of blocks in two ways; the second uses the square incidence matrix. Neither needs a computer. Both proofs were found and written by an AI system. Both theorems, with the equality for prime powers $q\ge3$, also have a formal proof in Lean~4 (Section~\ref{sec:lean}), written by another AI system. No person has reviewed the proofs yet (Section~\ref{sec:ai}).
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A $(v,k,t)$ covering is a family of $k$-subsets (blocks) of a $v$-set such that every $t$-subset lies in at least one block. The covering number $C(v,k,t)$ is the least number of blocks of such a family. Schönheim~\cite[Theorem~I]{Schoenheim} proved the nested bound
+\[
+C(v,k,t)\ \ge\ \Bigl\lceil \frac vk\Bigl\lceil\frac{v-1}{k-1}\cdots\Bigl\lceil\frac{v-t+1}{k-t+1}\Bigr\rceil\cdots\Bigr\rceil\Bigr\rceil,
+\]
+by induction from $C(v,k,t)\ge\lceil \tfrac vk C(v-1,k-1,t-1)\rceil$. For $t=3$ it reads
+\[
+C(v,k,3)\ \ge\ L(v,k,3)=\Bigl\lceil \frac vk\Bigl\lceil\frac{v-1}{k-1}\Bigl\lceil\frac{v-2}{k-2}\Bigr\rceil\Bigr\rceil\Bigr\rceil .
+\]
+Exact values of $C(v,k,3)$ are known in few ranges, for example for $v\le 8k/5$, due to Mills (see~\cite{GordonStinson}). Gordon and Stinson~\cite{GordonStinson} note that, aside from the Schönheim bound, most lower bound results in the literature are for individual covering numbers.
+
+Fix an integer $q\ge 3$, put $\ell=q+1$, and consider the two parameter pairs
+\[
+(v,k)=(q^3+q^2,\ q^2+q)\qquad\text{and}\qquad (v,k)=(q^3+q^2+q,\ q^2+q+1).
+\]
+In both cases $L(v,k,3)=q^3+q^2+q$ (Lemma~\ref{count}), and for prime powers $q$ the classical constructions of Section~2 have $q^3+q^2+q+1$ blocks. For $q\ge4$ the second family was treated earlier by James Sealtiel~\cite{Sealtiel}, in a draft public since 21 December 2026; see the remark after Theorem~\ref{thm2} and the paragraph ``What is known''.
+
+\begin{theorem}\label{thm1}
+For every integer $q\ge 3$, $C(q^3+q^2,q^2+q,3)\ge q^3+q^2+q+1$. If $q$ is a prime power, equality holds.
+\end{theorem}
+
+\begin{theorem}\label{thm2}
+For every integer $q\ge 3$, $C(q^3+q^2+q,q^2+q+1,3)\ge q^3+q^2+q+1$. If $q$ is a prime power, equality holds.
+\end{theorem}
+
+For every integer $q\ge4$, the lower bound of Theorem~\ref{thm2}, with equality for prime powers, is Theorem~1.4 of the draft~\cite{Sealtiel} of James Sealtiel (commit \texttt{e90bbe2}, 21 December 2026), which is earlier than this note. Its proposed proof takes a different route, through a classification of the links of a point in terms of projective planes of order~$q$; we have not verified the argument of the draft. On 29 December 2026 the repository of~\cite{Sealtiel} received, in commit \texttt{aeebcb0}, a Lean~4 proof of its Theorem~1.4, that is, of the lower bound for every integer $q\ge4$ and of the equality for prime powers $q\ge4$; we did not run this Lean proof. The draft leaves the case $q=3$ open and does not state Theorem~\ref{thm1}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrrrrrl}
+\toprule
+$q$ & \multicolumn{2}{c}{Theorem~\ref{thm1}: $(v,k)$} & \multicolumn{2}{c}{Theorem~\ref{thm2}: $(v,k)$} & $L(v,k,3)$ & $C(v,k,3)$\\
+\midrule
+2 & 12 & 6 & 14 & 7 & 14 & 15\\
+3 & 36 & 12 & 39 & 13 & 39 & 40\\
+4 & 80 & 20 & 84 & 21 & 84 & 85\\
+5 & 150 & 30 & 155 & 31 & 155 & 156\\
+6 & 252 & 42 & 258 & 43 & 258 & $\ge 259$\\
+7 & 392 & 56 & 399 & 57 & 399 & 400\\
+8 & 576 & 72 & 584 & 73 & 584 & 585\\
+9 & 810 & 90 & 819 & 91 & 819 & 820\\
+\bottomrule
+\end{tabular}
+\caption{Small cases. In each row the two covering numbers have the same Schönheim bound. Where the values are known, for $q=2$~\cite{GPPT,LJCR} and for prime powers $q\ge3$, they are also equal; for $q=6$ only the common lower bound is proved. For $q=2$ the arguments below do not apply. For $q=3,4$ the La Jolla Covering Repository~\cite{LJCR} lists the lower bounds $39$ and $84$ for all four parameter sets (data read on 27 December 2026).}
+\end{table}
+
+\paragraph{What is known.} The upper bounds are classical~\cite[Sections~3 and~4]{GKP}. For every integer $q\ge4$, the lower bound of Theorem~\ref{thm2}, with equality for prime powers, is stated in the draft~\cite{Sealtiel} of James Sealtiel, public on GitHub since 21 December 2026 (commit \texttt{e90bbe2}) and so earlier than version~1.0 of this note. Its proposed proof takes a different route; we have not verified the argument of the draft. Since 29 December 2026 that repository also contains a Lean~4 proof of Theorem~1.4 of the draft, for the lower bound for every integer $q\ge4$ and the equality for prime powers $q\ge4$ (commit \texttt{aeebcb0}); we did not run it. The draft leaves the case $q=3$ open and does not state Theorem~\ref{thm1}. We did not find the lower bound of Theorem~\ref{thm1} in the sources we could read: \cite{Schoenheim,GKP,GordonStinson,GPPT,HorsleySingh,Gippini,LJCR,Sealtiel}. For Theorem~\ref{thm2} we searched our copies of the first seven of these sources for its parameters and did not find it, but we did not read them again in full. Our literature search for versions~1.0 and~2.0 did not find~\cite{Sealtiel}; James Sealtiel informed the author of it after version~2.0 was published. Scripts run by the author's AI tools downloaded a copy of the repository of~\cite{Sealtiel} on 23 December 2026, and its file list and README, which states the formula of Theorem~\ref{thm2} for prime powers $q\ge4$, on 26 December 2026, in automatic scans of public repositories for the sizes of coverings with other parameters; these scans found nothing in it. In the logs of these tools up to 28 December 2026 we found no sign that its text was read. We could not read \cite{Todorov84,TodorovTonchev,Mills79,MillsMullin}; in particular Todorov's paper on coverings derived from finite planes~\cite{Todorov84} may contain related results. Of~\cite{Todorov85} we know the introduction and the statements of the theorems, not every proof: it concerns coverings with very few blocks (at most seven for $t=3$).
+
+\paragraph{Formal proof.} Theorems~\ref{thm1} and~\ref{thm2} have a formal proof in Lean~4 (version~4.37.1) with the library Mathlib (v4.37.1): the lower bounds for every integer $q\ge3$ and the equalities for prime powers $q\ge3$. Lean reports only its three standard axioms, \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The formal proof does not cover the value of the Schönheim bound in Lemma~\ref{count}, nor Sections~6 to~8. Section~\ref{sec:lean} gives the names of the results and the differences from the written proofs. The Lean code was written by an AI system, Claude Opus~5.6, and no person has reviewed it yet.
+
+\paragraph{Changes from version 2.1.} Version~2.2 adds the formal proof: Section~\ref{sec:lean}, the paragraph above, one sentence in the abstract, and the Lean sources, which accompany this note. In Section~2, the sentence on the number of blocks after the completion is corrected: two completed planes could coincide in principle. Question~4 (Section~8) now cites the draft~\cite{SealtielS4} of James Sealtiel, which gives a proof of its point-deletion case for $t=4$. Section~\ref{sec:ai} describes the use of AI for this version. The theorems, the written proofs, the computations and the two programs of version~2.1~\cite{V21} are unchanged.
+
+\paragraph{Changes from version 2.0.} Version~2.1 cited the earlier draft~\cite{Sealtiel} of James Sealtiel in the abstract, in this introduction, after Theorem~\ref{thm2} and in ``What is known'', and the preprint~\cite{SealtielC120}, which treats one case of Question~4 (Section~8). It corrected the account of our literature search in ``What is known''. It added our count of the blocks of~\cite{SealtielC120} to Section~7, with its program and output, and described the use of AI for that version. No theorem, proof or computation of version~2.0~\cite{V2} was changed, and the program \texttt{check\_paper.py} was unchanged.
+
+\paragraph{Changes from version 1.} The published version~1.0~\cite{V1} contained Theorem~\ref{thm1} only. Version~2.0 added Theorem~\ref{thm2} with its construction and proof (Section~5), stated the counting step of both proofs once (Section~3), added a remark on a nearby family (Section~6), and extended the table to both families. Of the four open questions of version~1.0, one was replaced (Question~3), one was stated more precisely (Question~4), and two were extended to both families (Questions~1 and~2). The program was extended to both families. The proof of Theorem~\ref{thm1} is that of version~1.0.
+
+\section{The constructions}
+
+Let $q$ be a prime power. The space $\PG(3,q)$ has $q^3+q^2+q+1$ points and as many planes, every plane has $q^2+q+1$ points, and any three points lie in a common plane.
+
+\emph{Theorem~\ref{thm1}.} Fix a line $m$ and delete its $q+1$ points; $v=q^3+q^2$ points remain. Every plane contains $m$ or meets it in exactly one point, so it keeps $q^2$ or $q^2+q=k$ points.
+
+\emph{Theorem~\ref{thm2}.} Fix a point and delete it; $v=q^3+q^2+q$ points remain. Every plane through the point keeps $q^2+q$ points, every other plane $q^2+q+1=k$ points.
+
+In both cases, completing each reduced plane arbitrarily to $k$ points gives a covering with at most $q^3+q^2+q+1$ blocks; in principle, two completed planes could coincide. For $q\ge3$ the lower bounds proved below show that this does not happen, so the covering has exactly $q^3+q^2+q+1$ blocks. These are the projective geometry covering of~\cite[Section~3, Theorem~2]{GKP} restricted to a subset of the points, induced coverings in the sense of~\cite[Section~4]{GKP}.
+
+\section{Setting and counting}
+
+Let $(v,k)$ be one of the two parameter pairs and put $b=q^3+q^2+q$. Assume a family of at most $b$ blocks, each of at most $k$ points, covers all triples of a $v$-set $X$. We derive a contradiction. Blocks are indexed; equal blocks with different indices are allowed. For $Y\subseteq X$ the multiplicity of $Y$ is the number of block indices $i$ with $Y\subseteq B_i$: write $r_x$, $\lambda_{xy}$, $\mu_{xyz}$ for points, pairs and triples. For $i\ne j$ put $s_{ij}=|B_i\cap B_j|$. For a pair $p$ let $Q_p$ be the set of indices of the blocks containing $p$, and write $\lambda_p=\ell+f_p$ and $\mu_{pz}=1+g_{pz}$ for $z\notin p$; thus $g_{pz}\ge0$. Here and below, sums over $z$ for a pair $p$ run over $X\setminus p$. Call $p$ \emph{tight} if $f_p=0$ and \emph{positive} otherwise; for a tight pair $p$, let $S_p$ be the set of points common to its $\ell$ blocks. Let $M=\bin v2$ and $F=\sum_pf_p$.
+
+\begin{lemma}\label{count}
+Put $r=k+1$ and $e=q$ for the first pair, and $r=k$ and $e=\ell$ for the second. Then $L(v,k,3)=b$. Moreover there are exactly $b$ blocks, all of size $k$, every point lies in exactly $r$ of them, every pair in at least $\ell$, and
+\begin{equation}\label{budgets}
+\sum_{y\ne x} f_{xy}=e,\qquad \sum_z g_{pz}=(\ell+f_p)(k-2)-(v-2)=D_{f_p},\qquad D_f=D_0+(k-2)f,
+\end{equation}
+where $D_0=q(q-1)$ for the first pair and $D_0=q(q-1)+1$ for the second. In particular $0\le f_p\le e$ and $F=ve/2$.
+\end{lemma}
+\begin{proof}
+\emph{Pairs.} For a pair $\{x,y\}$ each of the other $v-2$ points lies with $x,y$ in a block, and a block through $x,y$ has at most $k-2$ further points. Since $(v-2)/(k-2)$ equals $q+2/(q+2)$ for the first pair and $q+2(q-1)/(k-2)$ for the second, we get $\lambda_{xy}\ge \ell$.
+
+\emph{Points.} Counting pairs (block through $x$, other point of it) gives $r_x(k-1)\ge\sum_{y\ne x}\lambda_{xy}\ge \ell(v-1)$. Since $\ell(v-1)=(k-1)(k+1)-q$ for the first pair and $\ell(v-1)=k(k-1)-\ell$ for the second, $\ell(v-1)/(k-1)$ equals $r-q/(k-1)$, respectively $r-\ell/(k-1)$, and the subtracted fraction lies strictly between $0$ and $1$. So $r_x\ge r$. This also shows $L(v,k,3)=\lceil vr/k\rceil=b$.
+
+\emph{Regularity.} Now $vr\le\sum_x r_x=\sum_i|B_i|\le k\cdot\#\text{blocks}\le kb=vr$. Hence there are exactly $b$ blocks, all of size $k$, and $r_x=r$ for all $x$.
+
+\emph{Budgets.} Counting as above with equality, $\sum_{y\ne x}f_{xy}=r(k-1)-\ell(v-1)=e$, and $\sum_z\mu_{pz}=(\ell+f_p)(k-2)$. Summing the first identity over $x$ gives $2F=ve$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm1}}
+
+In this section $(v,k)=(q^3+q^2,q^2+q)$, $r=k+1$ and $b=qr$, so that $k=q\ell$, $v=qk$, $F=vq/2$ and $D_f=q(q-1)+(k-2)f$. Let $T=\sum_p\bin{f_p}2$ and $H_p=\sum_z\bin{\mu_{pz}}2=\sum_z g_{pz}(g_{pz}+1)/2$.
+
+\subsection{Intersections}
+
+Counting points, pairs and triples common to two blocks, over unordered pairs $\{i,j\}$ of indices,
+\[
+\sum s_{ij}=v\bin r2,\qquad \sum\bin{s_{ij}}2=\sum_p\bin{\lambda_p}2=M\bin\ell2+\ell F+T,\qquad 3\sum\bin{s_{ij}}3=\sum_p H_p,
+\]
+the last because each triple contains three pairs. For every integer $s\ge0$,
+\[
+3\bin s3-2(q-1)\bin s2+\tfrac12q(q-1)s=\tfrac12 s(s-q)(s-q-1)\ \ge 0,
+\]
+with equality exactly for $s\in\{0,q,q+1\}$ (a product of two consecutive integers is $\ge0$). Summing,
+\begin{equation}\label{one}
+\sum_p H_p\ \ge\ L+2(q-1)T,\qquad L=2(q-1)\Bigl(M\bin\ell2+\ell F\Bigr)-\tfrac12q(q-1)v\bin r2,
+\end{equation}
+with equality only if every $s_{ij}\in\{0,q,q+1\}$. We now prove the reverse inequality, strictly for $q\ge4$.
+
+\subsection{Tight pairs and cores}
+
+Let $p$ be tight. Then $g_{pz}\le\lambda_p-1=q$ and $\sum_z g_{pz}=q(q-1)$. A point $z\notin p$ lies in $S_p$ if and only if $g_{pz}=q$, so $|S_p|\le 2+(q-1)=\ell$. If $|S_p|=\ell$ we call $Q_p$ a \emph{core} with \emph{core set} $S_p$. Then the $q-1$ entries equal to $q$ exhaust the sum, every point outside $S_p$ lies in exactly one block of $Q_p$, and $H_p=A:=(q-1)\bin\ell2$.
+
+\begin{lemma}\label{B}
+If $p$ is tight and $Q_p$ is not a core, then $H_p\le B:=A-(q-1)=(q-1)(k-2)/2$.
+\end{lemma}
+\begin{proof}
+The entries lie in $[0,q]$, sum to $q(q-1)$, and at most $q-2$ equal $q$; we maximize $\sum g^2$ over all integer lists with these properties. At a maximizer exactly $q-2$ entries equal $q$: otherwise the entries below $q$ sum to at least $2q$, so at least three are positive, and moving one unit from one of them ($d$) to a larger or equal one ($c$) keeps the list admissible and raises $\sum g^2$ by $2(c-d)+2$. The entries below $q$ then sum to $q$; by the same move at most one lies in $[1,q-2]$, so they are $q-1$ and $1$. The value is $(q-2)\bin{q+1}2+\bin q2+1=A-(q-1)$.
+\end{proof}
+
+\begin{lemma}\label{cores}
+Let $Q$ be a core with core set $S$.
+(a) Every tight pair $p'\subseteq S$ has $Q_{p'}=Q$.
+(b) $S$ contains a positive pair.
+(c) Two different cores share at most one block.
+(d) A positive pair $p$ lies in the core sets of at most one core if $f_p<q$, and of at most two if $f_p=q$.
+\end{lemma}
+\begin{proof}
+(a) All $\ell=\lambda_{p'}$ blocks of $Q$ contain $p'$.
+(b) The points of $S$ have $\ell(r-\ell)=\ell q^2=v$ occurrences in the $b-\ell=v-1$ blocks outside $Q$, so some outside block contains two of them; that pair has $\lambda>\ell$.
+(c) Let $Q\ne Q'$ have core sets $S,S'$. If $S=S'$, the tight pair defining $Q'$ lies in $S$ and (a) gives $Q'=Q$. So some $z\in S'\setminus S$; it lies in exactly one block of $Q$ and in all blocks of $Q'$.
+(d) If $p\subseteq S\cap S'$ then all blocks of $Q\cup Q'$ contain $p$, and $|Q\cup Q'|\ge 2\ell-1$ by (c), so $f_p\ge q$. If $f_p=q$ these are all blocks through $p$, and a third core through $p$ would meet each of $Q,Q'$ in at most one block, so it would have at most $2<\ell$ blocks.
+\end{proof}
+
+A pair is \emph{inside} if it lies in some core set and \emph{outside} otherwise.
+
+\subsection{Charging}
+
+Start with $J_p=0$ for every positive pair $p$. For each core $Q$ choose one positive pair in its core set (Lemma~\ref{cores}(b)) and add $(q-1)t_Q$ to its charge $J$, where $t_Q$ is the number of tight pairs in the core set. A tight pair $p$ with $H_p>B$ has a core $Q_p$ by Lemma~\ref{B}, so $H_p=A=B+(q-1)$, and by Lemma~\ref{cores}(a) the core set of $Q_p$ is the only core set containing $p$; so $p$ is counted in exactly one $t_Q$. Every other tight pair has $H_p\le B$. Hence
+\begin{equation}\label{two}
+\sum_p H_p\le B\cdot\#\{p\text{ tight}\}+\sum_{p\text{ positive}}(H_p+J_p).
+\end{equation}
+By (b), $t_Q\le\bin\ell2-1$, so one core charges at most $(q-1)(\bin\ell2-1)=B$. By Lemma~\ref{cores}(d), $J_p=0$ for outside pairs, $J_p\le B$ for inside pairs with $f_p<q$, and $J_p\le 2B$ if $f_p=q$.
+
+Put $R=(L-BM)/F$ and $U_f=B+(q-1)f(f-1)+Rf$. Using $M/F=(v-1)/q$ one finds $R=\tfrac{q-1}2(k+3\ell-\tfrac2q)$ and
+\begin{equation}\label{K}
+K_f:=2U_f-\ell D_f=f\Bigl(q^2-3+\tfrac2q+2(q-1)(f-1)\Bigr)-2(q-1),
+\end{equation}
+which increases with $f\ge1$. If $H_p+J_p\le U_{f_p}$ for every positive pair, then (\ref{two}) gives $\sum_pH_p\le BM+2(q-1)T+RF=L+2(q-1)T$.
+
+\subsection{Local bounds}
+
+Fix a positive pair $p=\{x,y\}$ with $f=f_p$; write $g_z=g_{pz}$, $H=H_p$, $J=J_p$, and recall $\sum_z g_z=D_f$, $2H=\sum_z g_z(g_z+1)$. Since $\mu_{xyz}\le\lambda_{xy}$ and $\mu_{xyz}\le\lambda_{xz}=\ell+f_{xz}$, and by (\ref{budgets}) at $x$,
+\begin{equation}\label{budget}
+0\le g_z\le q+f,\qquad g_z-q\le f_{xz},\qquad \sum_z (g_z-q)_+\le\sum_{z\ne y}f_{xz}=q-f .
+\end{equation}
+We show $2(H+J)-\ell D_f\le K_f$, strictly unless $q=3$ and $f=3$.
+
+\emph{Outside, $2\le f\le q$.} Here $J=0$ and $2H=\ell D_f+\sum_z g_z(g_z-q)$. Terms with $g_z\le q$ are $\le0$, and for $g_z>q$ we have $g_z(g_z-q)\le(q+f)(g_z-q)$. By (\ref{budget}), $2H-\ell D_f\le (q+f)(q-f)<q^2<K_2\le K_f$, since $K_2=2q^2+2q-8+4/q$.
+
+\emph{Inside, $2\le f<q$.} The core $Q$ whose core set $S$ contains $p$ is unique and $p$ lies in its $\ell$ blocks and in $f$ further blocks. A point outside $S$ lies in one block of $Q$, so $g_z\le f$. Each of the $q-1$ points of $S\setminus p$ has $g_z=q+d_z$, where $d_z\le f$ counts the further blocks containing it, and $\sum d_z\le q-f$ by (\ref{budget}). Now $2H=(f+1)D_f+\sum_z g_z(g_z-f)$, the terms outside $S$ are $\le0$, and
+$(q+d)(q+d-f)=q(q-f)+(2q-f+d)d\le q(q-f)+2qd$. Hence
+\[
+2H\le (f+1)D_f+(q-1)q(q-f)+2q(q-f)=\ell D_f-(q-f)\bigl(f(k-2)-2q\bigr).
+\]
+With $J\le B$, the margin $K_f-(2(H+J)-\ell D_f)$ is at least $P(f)=K_f+(q-f)(f(k-2)-2q)-2B$. This is a quadratic in $f$ with leading coefficient $2(q-1)-(k-2)=-q(q-1)<0$, so on $[2,q]$ it is at least $\min\{P(2),P(q)\}$, and
+$P(2)=q^2(q-2)+q-2+4/q>0$, $P(q)=2q^3-4q^2+2>0$.
+
+\emph{Inside, $f=q$.} By (\ref{budget}) every $g_z\le q$, so $2H\le\ell D_q$; with $J\le2B$ the margin is at least $K_q-4B=q(q-1)(q-3)\ge0$, with equality only for $q=3$.
+
+\emph{Outside, $f=1$.} Then $g_z\le q+1$; let $a$ be the number of $z$ with $g_z=q+1$, i.e.\ lying in all $\ell+1$ blocks through $p$. If $a\le q-3$, then $2H=\ell D_1+\sum g_z(g_z-q)\le\ell D_1+(q+1)a$, and the margin is at least $K_1-\ell(q-3)=2+2/q$. If $a\ge q-2$, we claim $f_{xz}\ge1$ whenever $g_z\ge q$. For $g_z=q+1$ this is the inequality $g_z-q\le f_{xz}$ of (\ref{budget}). If $g_z=q$ and $xz$ were tight, then $\mu_{xyz}=\ell=\lambda_{xz}$, so all blocks through $xz$ contain $y$ and the $a$ points common to all blocks through $p$; their common set has at least $3+a\ge\ell$ points, so it is a core set containing $p$, contrary to $p$ outside. By (\ref{budgets}) at $x$, $\sum_{z\ne y}f_{xz}=q-1$, so at most $q-1$ entries are $\ge q$. Writing $2H=qD_1+\sum g_z(g_z+1-q)$, entries below $q$ contribute $\le0$ and the others at most $2(q+1)$, so $2H\le qD_1+2(q-1)(q+1)=\ell D_1$ and the margin is at least $K_1=q^2-2q-1+2/q>0$.
+
+\emph{Inside, $f=1$.} Let $Q$ be the unique core whose core set $S$ contains $p$, $E$ the one block through $p$ outside $Q$, and $h$ the number of points of $S\setminus p$ in $E$. The $\ell$ blocks of $Q$ alone contribute $A$ to $H$: each of the $q-1$ points of $S\setminus p$ lies in all of them, and every point outside $S$ in exactly one. Adding $E$ raises the term of each of its $h$ points in $S\setminus p$ by $\bin{\ell+1}2-\bin\ell2=\ell$ and the term of each of its other $k-2-h$ points by $1$, so $H=A+h\ell+(k-2-h)=A+k-2+qh$. All pairs among the $h+2$ points of $S\cap E$ are positive, so $J\le(q-1)(\bin\ell2-\bin{h+2}2)$. The sum $qh-(q-1)\bin{h+2}2$ decreases in $h$, so $H+J\le A+k-2+B=(q-1)(q+1)^2=\ell D_1/2$ and the margin is at least $K_1>0$.
+
+\subsection{Conclusion}
+
+Since $F>0$, positive pairs exist. For $q\ge4$ all margins are positive, so $\sum_pH_p<L+2(q-1)T$, contradicting (\ref{one}).
+
+For $q=3$ equality must hold throughout. Then every positive pair has $f=3$ and $J=2B>0$, so a core $Q$ exists; let $p$ be its chosen pair and $E$ a block through $p$ not in $Q$ ($\lambda_p=7>4$). Each point of $E$ lies in at least one block of $Q$, and each of the $m\ge2$ points of $S\cap E$ lies in all four. So $\sum_{G\in Q}|G\cap E|\ge k+3m\ge18$. But equality in (\ref{one}) forces all intersections into $\{0,3,4\}$, so the sum is at most $16$. This contradiction proves Theorem~\ref{thm1}. \qed
+
+\section{Proof of Theorem~\ref{thm2}}
+
+In this section $(v,k)=(q^3+q^2+q,q^2+q+1)$, so $k=q\ell+1$, $v=qk$, $b=v$ and $r=k$. By Lemma~\ref{count}, $\sum_{y\ne x}f_{xy}=\ell$ for every point $x$, $F=v\ell/2$, and $f_p\le\ell$. Put $c=\bin\ell2$ and $W=\bin{\ell+1}2=c+\ell$.
+
+\subsection{The square incidence matrix}
+
+Since $b=v$, the incidence matrix $N$ of points (rows) and block indices (columns) is square. Let $\Phi$ be the symmetric $v\times v$ matrix with zero diagonal and off-diagonal entries $f_{xy}$. For $i\ne j$ put $\delta_{ij}=s_{ij}-\ell$, and let $\Delta$ be the symmetric matrix with zero diagonal and off-diagonal entries $\delta_{ij}$. With $\mathsf J$ the all-ones matrix, $r_x=|B_i|=k=q^2+\ell$, $\lambda_{xy}=\ell+f_{xy}$ and $s_{ij}=\ell+\delta_{ij}$ give
+\[
+NN^{\mathsf T}=q^2I+\ell\mathsf J+\Phi,\qquad N^{\mathsf T}N=q^2I+\ell\mathsf J+\Delta .
+\]
+
+\begin{lemma}\label{square}
+$N$ is invertible, $N\Delta=\Phi N$, and $\Delta$ has the same eigenvalues as $\Phi$, all in $[-\ell,\ell]$. In particular $\ell I-\Delta$ is positive semidefinite, $|u^{\mathsf T}\Delta w|\le\ell\,\|u\|\,\|w\|$ for all real vectors $u,w$, and $\operatorname{tr}\Delta^2=\operatorname{tr}\Phi^2$.
+\end{lemma}
+\begin{proof}
+The rows of $\Phi$ sum to $\ell$ by (\ref{budgets}), and so do the rows of $\Delta$: $\sum_{j\ne i}\delta_{ij}=\sum_{x\in B_i}(r_x-1)-\ell(v-1)=k(k-1)-\ell(v-1)=\ell$. As $\Phi$ is symmetric and nonnegative with row sums $\ell$, its eigenvalues lie in $[-\ell,\ell]$. Since $q^2>\ell$, the matrix $q^2I+\Phi$ is positive definite, and so is $NN^{\mathsf T}$, because $\mathsf J$ is positive semidefinite. Hence the square matrix $N$ is invertible. Every point lies in $k$ blocks and every block has $k$ points, so $N\mathsf J=\mathsf JN=k\mathsf J$. Comparing $N(N^{\mathsf T}N)=(NN^{\mathsf T})N$ now gives $N\Delta=\Phi N$, that is, $\Delta=N^{-1}\Phi N$. As $\Delta$ is symmetric, its eigenvalues are real; they are those of $\Phi$, so they lie in $[-\ell,\ell]$, and the spectral norm of $\Delta$ is at most $\ell$. The entries of $\Delta$ may be negative; this is not used.
+\end{proof}
+
+\subsection{A signed count}
+
+For a pair $p$ let $d_p=\sum\delta_{ij}$ over the unordered pairs $\{i,j\}\subseteq Q_p$. Since $\sum_{i<j}s_{ij}=\sum_x\bin{r_x}2=v\bin k2$, we have $\sum_{i<j}\delta_{ij}=v\bin k2-\ell M=F$. For every integer $s\ge0$,
+\[
+(s-\ell)\Bigl(\bin s2-W\Bigr)\ \ge\ 0,
+\]
+with equality exactly for $s\in\{\ell,\ell+1\}$: for $s<\ell$ both factors are negative, and for $s>\ell+1$ both are positive. Counting the pairs common to two blocks,
+\begin{equation}\label{signed}
+\sum_p d_p=\sum_{i<j}\delta_{ij}\bin{s_{ij}}2=WF+\sum_{i<j}(s_{ij}-\ell)\Bigl(\bin{s_{ij}}2-W\Bigr)\ \ge\ WF,
+\end{equation}
+with equality only if every $s_{ij}\in\{\ell,\ell+1\}$. Lemma~\ref{square}, applied to the indicator vector $u$ of $Q_p$, gives $u^{\mathsf T}(\ell I-\Delta)u=\ell(\ell+f_p)-2d_p\ge0$, that is,
+\begin{equation}\label{psd}
+f_pW-d_p\ \ge\ (f_p-1)\ell^2/2 .
+\end{equation}
+We now prove $\sum_pd_p\le WF$ and show that equality is impossible.
+
+\subsection{Tight pairs and cores}
+
+Let $p$ be tight. Then $0\le g_{pz}\le q$ and $\sum_z g_{pz}=q(q-1)+1$ by (\ref{budgets}). Counting the common points of two blocks of $Q_p$ other than the points of $p$,
+\begin{equation}\label{tight2}
+d_p=\sum_z\bin{1+g_{pz}}2-(q-1)c .
+\end{equation}
+At most $q-1$ entries equal $q$, since $q^2>q(q-1)+1$. If exactly $q-1$ do, we call $Q_p$ a \emph{core} with \emph{common set} $S=S_p$. Then $|S|=\ell$, and the other entries sum to $1$: one \emph{exceptional} point outside $S$ lies in two blocks of $Q_p$, and every other point outside $S$ in exactly one. So $d_p=1$, and within $Q_p$ one intersection has size $\ell+1$ and the others have size $\ell$. Otherwise we call $p$ \emph{ordinary}. Then at most $q-2$ entries equal $q$. Sort each admissible list in nonincreasing order and pad it with zeros; then the list of $q-2$ entries $q$ followed by $q-1$, $2$ and zeros has the largest possible partial sum at every position. Strict convexity of $\bin{1+g}2$ gives
+\begin{equation}\label{ord}
+d_p\le(q-2)c+\bin q2+3-(q-1)c=3-q\le0,
+\end{equation}
+with equality only for this multiset of entries.
+
+\begin{lemma}\label{cores2}
+Let $Q$ be a core with common set $S$.
+(a) Every tight pair $p'\subseteq S$ has $Q_{p'}=Q$, and different cores have different common sets.
+(b) $S$ contains a positive pair.
+(c) Two different cores share at most one block.
+(d) Let $p$ be a positive pair. If $f_p\le2$, at most one core has $p$ in its common set. If $f_p\ge3$, at most two do.
+\end{lemma}
+\begin{proof}
+(a) All $\ell=\lambda_{p'}$ blocks of $Q$ contain $p'$. If a core $Q'$ has common set $S$, the tight pair defining it lies in $S$, so $Q'=Q$.
+(b) The points of $S$ have $\ell(k-\ell)=v-\ell+1$ occurrences in the $v-\ell$ blocks outside $Q$, so some outside block contains two of them; that pair has $\lambda>\ell$.
+(c) Suppose that two different cores $Q\ne Q'$, with common sets $S\ne S'$ and exceptional points $e,e'$, share two blocks $A$ and $B$. Two blocks of $Q$ meet in exactly $\ell$ points, except the two blocks through $e$, which meet in $S\cup\{e\}$. A point $z\in S'\setminus S$ lies in all blocks of $Q'$, hence in $A$ and in $B$; as $z\notin S$ and a point outside $S$ lies in two blocks of $Q$ only if it is $e$, we get $z=e$. So $S'\setminus S=\{e\}$, the blocks $A,B$ are the two blocks of $Q$ through $e$, and $A\cap B=S\cup\{e\}$. In the same way $S\setminus S'=\{e'\}$ and $A\cap B=S'\cup\{e'\}$. Hence $A\cap B=S\cup S'$ has $\ell+1$ points, $|S\cap S'|=\ell-1$, and the exceptional point of each core lies in both shared blocks. The cores share no third block $C$, since $A,C$ would then also be the two blocks of $Q$ through $e$. Let $U=Q\setminus\{A,B\}$ and $V=Q'\setminus\{A,B\}$; these are disjoint sets of $q-1$ indices each. Each of the $\ell-1$ points of $S\cap S'$ lies in all blocks of $U$ and of $V$. A point outside $A\cup B$ lies neither in $S\cup S'$ nor in $\{e,e'\}$, so it lies in exactly one block of $Q$, which belongs to $U$, and in exactly one block of $Q'$, which belongs to $V$. Since $|A\cup B|=2k-\ell-1$ and $v-2k+\ell+1=q^2(q-1)$,
+\[
+\sum_{i\in U,\,j\in V}s_{ij}\ \ge\ (\ell-1)(q-1)^2+q^2(q-1),
+\]
+and subtracting $\ell(q-1)^2$ gives $\mathbf 1_U^{\mathsf T}\Delta\,\mathbf 1_V=\sum_{i\in U,\,j\in V}\delta_{ij}\ge(q-1)(q^2-q+1)$.
+By Lemma~\ref{square}, $\mathbf 1_U^{\mathsf T}\Delta\,\mathbf 1_V\le\ell\,\|\mathbf 1_U\|\,\|\mathbf 1_V\|=\ell(q-1)$. As $q^2-q+1>q+1$ for $q\ge3$, this is a contradiction.
+(d) A core whose common set contains $p$ consists of blocks through $p$, so it lies within the $\ell+f_p$ blocks of $Q_p$. By (c), two such cores need at least $2\ell-1$ blocks, and $2\ell-1>\ell+2$ as $\ell\ge4$; so if $f_p\le2$ there is at most one. Three such cores need at least $3\ell-3>2\ell\ge\ell+f_p$ blocks.
+\end{proof}
+
+\subsection{Shared charges}
+
+A core with $P$ positive pairs in its common set ($P\ge1$ by Lemma~\ref{cores2}(b)) has $c-P$ tight pairs there; it shares them equally and gives each of its $P$ positive pairs the charge $c/P-1$. Let $j_p$ be the total charge received by a positive pair $p$. By Lemma~\ref{cores2}(a) every tight pair in a common set belongs to exactly one core, and it has $d=1$; every other tight pair is ordinary, with $d\le0$ by (\ref{ord}). Hence
+\begin{equation}\label{charge2}
+\sum_pd_p\ \le\ \sum_{p\text{ positive}}(d_p+j_p).
+\end{equation}
+
+\begin{lemma}\label{local2}
+Every positive pair satisfies $d_p+j_p\le f_pW$, strictly if $f_p\ge2$.
+\end{lemma}
+\begin{proof}
+If no core has $p$ in its common set, then $j_p=0$, and (\ref{psd}) gives $d_p\le f_pW$, strictly if $f_p\ge2$. Otherwise, by (\ref{psd}) it suffices to show $j_p<(f_p-1)\ell^2/2$ when $f_p\ge2$. If $f_p=2$, one core has $p$ in its common set by Lemma~\ref{cores2}(d), so $j_p\le c-1<\ell^2/2$. If $f_p\ge3$, at most two do, so $j_p\le2(c-1)<\ell^2$.
+
+Let $f_p=1$, and assume that a core has $p$ in its common set. By Lemma~\ref{cores2}(d) it is unique; let $Q$ be this core, $S$ its common set, $P$ its number of positive pairs, and $Q_p=Q\cup\{a\}$. Let $m=|B_a\cap S|\ge2$, and let $\varepsilon=1$ if $B_a$ contains the exceptional point of $Q$, and $\varepsilon=0$ otherwise. Counting the points of $B_a$ by the number of blocks of $Q$ containing them,
+\[
+x:=\sum_{i\in Q}\delta_{ia}=\ell m+2\varepsilon+(k-m-\varepsilon)-\ell^2=q(m-1)+\varepsilon .
+\]
+The pairs of blocks within $Q$ contribute $1$ to $d_p$, so $d_p+j_p=1+x+(c/P-1)=x+c/P$. All pairs among the $m$ points of $B_a\cap S$ lie in at least $\ell+1$ blocks, so $P\ge\bin m2\ge m-1$ and $x\le qP+1$.
+
+If $P\le\ell/2$, then $x+c/P\le1+qP+c/P\le W$, because $1+qP+c/P$ is convex in $P$ and equals $W$ at $P=1$ and at $P=\ell/2$.
+
+If $P\ge\ell/2$, apply the Cauchy--Schwarz inequality for the positive semidefinite form $\ell I-\Delta$ to the indicator vector $u$ of $Q$ and the unit vector $e_a$. Since $u^{\mathsf T}(\ell I-\Delta)u=\ell^2-2$, $e_a^{\mathsf T}(\ell I-\Delta)e_a=\ell$ and $u^{\mathsf T}(\ell I-\Delta)e_a=-x$, we get $x^2\le\ell(\ell^2-2)$. As $4\bigl((c+2)^2-\ell(\ell^2-2)\bigr)=\ell^2(\ell-3)^2+16>0$ and $x$ is an integer, $x\le c+1$, so $x+c/P\le c+1+2c/\ell=W$.
+\end{proof}
+
+\subsection{Conclusion}
+
+By (\ref{signed}), (\ref{charge2}) and Lemma~\ref{local2},
+\[
+WF\ \le\ \sum_pd_p\ \le\ \sum_{p\text{ positive}}(d_p+j_p)\ \le\ WF ,
+\]
+so equality holds throughout. By (\ref{signed}) every $s_{ij}\in\{\ell,\ell+1\}$, so every $\delta_{ij}\in\{0,1\}$, and by Lemma~\ref{square}
+\[
+\sum_pf_p^2=\tfrac12\operatorname{tr}\Phi^2=\tfrac12\operatorname{tr}\Delta^2=\sum_{i<j}\delta_{ij}^2=\sum_{i<j}\delta_{ij}=F=\sum_pf_p ,
+\]
+so every positive pair has $f_p=1$. Equality in (\ref{charge2}) forces $d_p=0$ for every ordinary pair, as $d_p\le0$ by (\ref{ord}) and $d_p\ge0$ because all $\delta_{ij}\ge0$. For $q\ge4$ this contradicts (\ref{ord}), so there is no ordinary pair. For $q=3$ an ordinary pair has $d_p=0=3-q$, so by (\ref{ord}) its entries are $3,2,2$: one point lies in all four blocks of $Q_p$ and two points in three each. Two $3$-subsets of four blocks share at least two blocks, and two shared blocks contain $p$ and the three points, so they meet in at least $5=\ell+1$ points; then $d_p\ge1$, a contradiction. So every tight pair lies in a common set.
+
+There are $F$ positive pairs, each in the common set of at most one core by Lemma~\ref{cores2}(d). Each core has a positive pair in its common set and at most $c-1$ tight pairs there. Hence $M-F\le(c-1)F$, that is, $M\le cF$. But
+\[
+M-cF=\tfrac v2\,(v-1-c\ell)=\tfrac v4\,(q^3+q-2)>0 .
+\]
+This contradiction proves Theorem~\ref{thm2}. \qed
+
+\section{A nearby family}
+
+The square-matrix argument also works when the budgets (\ref{budgets}) differ. This was pointed out by an AI system, a separate session of Astra~6.3 (Section~\ref{sec:ai}).
+
+\begin{proposition}\label{near}
+For every integer $q\ge3$ put $k=q^2+q+2$ and $v=qk+q+1$. Then $L(v,k,3)=v$ and $C(v,k,3)\ge v+1$.
+\end{proposition}
+
+This is only a lower bound, and we do not claim that it is better than the known ones. For $q=3$ and $4$, that is for $C(46,14,3)$ and $C(93,22,3)$, the La Jolla Covering Repository~\cite{LJCR} lists the larger lower bounds $50$ and $98$ (data read on 27 December 2026).
+
+\begin{proof}
+Put $\ell=q+1$, so $k-2=q\ell$. Since $v-2=q(k-2)+3q-1$ with $0<3q-1<k-2$, every pair lies in at least $\ell$ blocks of a covering, as in Lemma~\ref{count}. Since $\ell(v-1)=k(k-1)-2$, every point lies in at least $k$ blocks, and $L(v,k,3)=\lceil vk/k\rceil=v$. Assume that at most $v$ blocks of at most $k$ points cover all triples. As in Lemma~\ref{count} there are exactly $v$ blocks, all of size $k$, every point lies in exactly $k$ of them, $\sum_{y\ne x}f_{xy}=k(k-1)-\ell(v-1)=2$ for every point $x$, $F=v$, and for every pair $p$
+\[
+\sum_z g_{pz}=(\ell+f_p)(k-2)-(v-2)=(q-1)^2+(k-2)f_p .
+\]
+Define $N$, $\Phi$, $\Delta$, $d_p$, $c$ and $W$ as in Section~5. Now $NN^{\mathsf T}=(q^2+1)I+\ell\mathsf J+\Phi$ and $N^{\mathsf T}N=(q^2+1)I+\ell\mathsf J+\Delta$, and the rows of $\Phi$ and of $\Delta$ sum to $2$, since $k(k-1)-\ell(v-1)=2$. As $q^2+1>2$, the proof of Lemma~\ref{square} gives that $N$ is invertible and that $\Delta$ has the eigenvalues of $\Phi$, all in $[-2,2]$; so $2I-\Delta$ is positive semidefinite. As in Section~5.2, $\sum_{i<j}\delta_{ij}=v\bin k2-\ell M=v=F$, and (\ref{signed}) gives $\sum_pd_p\ge WF$.
+
+For a positive pair $p$, the indicator vector $u$ of $Q_p$ gives $u^{\mathsf T}(2I-\Delta)u=2(\ell+f_p)-2d_p\ge0$, so $d_p\le\ell+f_p<f_pW$, because $W-1-\ell=(\ell-2)(\ell+1)/2>0$. For a tight pair $p$, we have $0\le g_{pz}\le q$, $\sum_zg_{pz}=(q-1)^2=q(q-2)+1$, and (\ref{tight2}) holds with the same proof. Sorted in nonincreasing order and padded with zeros, the list of $q-2$ entries $q$ followed by $1$ and zeros has the largest possible partial sum at every position, so strict convexity gives $d_p\le(q-2)c+1-(q-1)c=1-c<0$. As $F>0$, positive pairs exist, and therefore $\sum_pd_p<\sum_{p\text{ positive}}f_pW=WF$, a contradiction.
+\end{proof}
+
+\section{Checks}
+
+For Theorem~\ref{thm1}, the identities and inequalities of Sections~3 and~4 were checked with exact rational arithmetic for $3\le q\le400$, and for $3\le q\le9$ the bounds were also compared with exhaustive maxima of $H$ (and $J$) over all integer lists obeying the local rules. For Theorem~\ref{thm2}, the scalar identities and inequalities of Section~5, including the counts in the proof of Lemma~\ref{cores2}(c) and the bound of Lemma~\ref{local2} for $f_p=1$ over all admissible $(m,\varepsilon,P)$, were checked for $3\le q\le400$; the maxima of (\ref{tight2}) for core and ordinary pairs were checked exhaustively for $3\le q\le9$, and the uniqueness of the ordinary maximum for $3\le q\le7$. The matrix facts of Lemma~\ref{square} are proved, not computed. The coverings of Section~2 were checked for $q=3$, $4$ and $5$, for both families. For Proposition~\ref{near}, every scalar step was checked for $3\le q\le400$, and the Schönheim bound $qH_t$ in Question~4 of Section~8 for $3\le t\le8$ and $2\le q\le30$. The program needs only Python~3 and accompanies this note. It supports the arithmetic but does not replace the proofs. A second short program, \texttt{count\_c120\_blocks.py}, also accompanies this note, with its output; it checks every $4$-subset against the $121$ blocks of~\cite{SealtielC120} (Section~8). Its input is the file \texttt{blocks.txt} of that repository at commit \texttt{cbbdffd}, with SHA-256 \texttt{65f238cb4e1fd619a7f1ad66dc6a89785c7a6797a0a6973bdf367530c392a347}; that file is not part of this note.
+
+\section{Open questions}
+
+\begin{enumerate}
+\item For integers $q\ge6$ that are not prime powers, are $C(q^3+q^2,q^2+q,3)$ and $C(q^3+q^2+q,q^2+q+1,3)$ equal to $q^3+q^2+q+1$?
+\item For $q=3$ and $4$, is every optimal covering of either family isomorphic to some completion of the corresponding plane construction of Section~2?
+\item For which parameters do these methods force a strict improvement of the Schönheim bound? Section~6 shows that they are not limited to the budgets (\ref{budgets}).
+\item Put $H_t=1+q+\dots+q^{t-1}$. For prime powers $q$, deleting a line or a point from $\PG(t,q)$ and completing the reduced hyperplanes gives $C(q(H_t-1),H_t-1,t)\le qH_t+1$ and $C(qH_t,H_t,t)\le qH_t+1$, and in both cases the Schönheim bound is $qH_t$. For integers $q\ge3$ and $t\ge4$, are both covering numbers at least $qH_t+1$?
+
+The point-deletion case $q=3$, $t=4$ is $C(120,40,4)\ge121$. The preprint~\cite{SealtielC120} (version~1.0.0, commit \texttt{cbbdffd}) gives a proof of $C(120,40,4)=121$; it states that it adapts the square-matrix argument of Section~5 and reports a formal proof in Lean~4. We did not run that Lean proof and have not verified the argument. With a program of our own we checked that the $121$ blocks given there are $40$-subsets of a $120$-set and cover all $\bin{120}4=8\,214\,570$ of its $4$-subsets.
+
+The research draft~\cite{SealtielS4} of James Sealtiel, dated 29 December 2026, gives a proof of the point-deletion case for $t=4$. It states
+\[
+C(q^4+q^3+q^2+q,\ q^3+q^2+q+1,\ 4)=q^4+q^3+q^2+q+1
+\]
+for every prime power $q\ge3$, and the lower bound for every integer $q\ge4$; for $q=3$ it uses~\cite{SealtielC120}. It states that it adapts the square incidence matrix, signed counting and sharing arguments of Section~5, and it comes with a proof in Lean~4. We did not run that Lean proof and have not verified the argument. This note does not treat the line-deletion case for $t=4$. As far as we know, both cases remain open for every $t\ge5$.
+\end{enumerate}
+
+\section{A formal proof in Lean~4}\label{sec:lean}
+
+The Lean sources accompany this note as \texttt{lean-pg3q.zip}; the file \texttt{README.md} in it explains how to build them. The proof uses Lean~4.37.1 and Mathlib v4.37.1. All names below are in the namespace \texttt{TripleCoverings}, and $q\ge3$ throughout.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Result & Theorem~\ref{thm1} & Theorem~\ref{thm2}\\
+\midrule
+Lower bound, integers & \texttt{lower\_bound} & \texttt{lower\_bound\_two}\\
+Least size, prime powers & \texttt{isLeast\_one} & \texttt{isLeast\_two}\\
+$C(v,k,3)$, prime powers & \texttt{coveringNumber\_one} & \texttt{coveringNumber\_two}\\
+$q=3$: the value $40$ & \texttt{coveringNumber\_36\_12} & \texttt{coveringNumber\_39\_13}\\
+$q=4$: the value $85$ & \texttt{coveringNumber\_80\_20} & \texttt{coveringNumber\_84\_21}\\
+Repeated blocks & \texttt{lower\_bound\_repeated} & \texttt{lower\_bound\_two\_repeated}\\
+At most $k$ points in a block & \texttt{lower\_bound\_at\_most} & \texttt{lower\_bound\_two\_at\_most}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What is checked.} For each of these results Lean reports only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, the three standard ones. No step is left open (\texttt{sorry}), and no proof relies on compiled computation (\texttt{native\_decide}). Lean checks the proofs of the formal statements; that these statements say the same as Theorems~\ref{thm1} and~\ref{thm2} has to be checked by reading them. They are short and use only notions of Mathlib and a plain definition of the covering number. The formalization showed no false step in Sections~3 to~5 and needed no further hypothesis.
+
+\paragraph{What is not covered.} The value $L(v,k,3)=b$ of the Schönheim bound in Lemma~\ref{count} is not formalized; the proofs do not use it. Neither are Sections~6 to~8.
+
+\paragraph{Differences from the written proofs.} The Lean proof follows Sections~2 to~5, with these changes of the argument.
+\begin{enumerate}
+\item Lemma~\ref{B}: instead of moving units in a list, a remainder modulo $q-1$ shows that, if some entry equals $q$, another one lies strictly between $0$ and $q-1$; the case without an entry $q$ is direct.
+\item Section~4.4: for an inside pair with $2\le f<q$, the inequality $P(f)>0$ follows from the substitution $f=a+2$, $q=a+b+3$, after which all coefficients are positive. For an outside pair with $f=1$ and $a\ge q-2$, each term with $g_z\ge q$ is bounded by $2(q+1)f_{xz}$; the total is the same.
+\item Section~4.5, $q=3$: any positive pair is used, not only the pair chosen by a core.
+\item Lemma~\ref{square}: no eigenvalues are used. Every vector on the blocks is $N^{\mathsf T}w$ for a vector $w$ on the points, and $|u^{\mathsf T}\Delta u|\le\ell\,\|u\|^2$ is computed from $w$. In Lemma~\ref{cores2}(c), the bound for $\mathbf 1_U^{\mathsf T}\Delta\,\mathbf 1_V$ comes from the vectors $\mathbf 1_U\pm\mathbf 1_V$. The statements on eigenvalues and traces are not formalized.
+\item Inequality~(\ref{ord}): a bound for a sum of squares and a remainder modulo $q-1$ replace the comparison of sorted lists.
+\item Lemma~\ref{cores2}(d): at most one core has $p$ in its common set already if $f_p<q$.
+\item Section~5.5: that every positive pair has $f_p=1$ follows from the strict inequality in Lemma~\ref{local2}. So the equality of the traces is correct but not needed there.
+\end{enumerate}
+
+\paragraph{Relation to other work.} The Lean proof of Theorem~1.4 of the draft~\cite{Sealtiel} of James Sealtiel, for $q\ge4$, is a separate work, and so are the Lean proofs of~\cite{SealtielC120} and~\cite{SealtielS4}; we ran none of them. The session that wrote our Lean proof did not open the repositories of~\cite{Sealtiel} and~\cite{SealtielC120}. It opened the repository of~\cite{SealtielS4} only to cite that work, after our Lean proof was finished. The session that checked it had read the draft~\cite{Sealtiel} and a part of the Lean files in its repository (\texttt{Final.lean} and the axiom audit) before it checked our proof; it gave no proof ideas from them.
+
+\paragraph{Who wrote and checked it.} The Lean code was written by Claude Opus~5.6. Another session of the same model checked the statements, the definition of the covering number and the axioms, and rebuilt the project in a separate copy. No person has reviewed the statements, the code or the written proofs yet.
+
+\aisection\label{sec:ai}
+
+The author set the goal of determining exact covering numbers and directed the work. The proofs of both lower bounds were found and written by an AI system, Astra~6.3, used through Codex. The idea of using the square incidence matrix in the proof of Theorem~\ref{thm2} came from the author's reviewer, Claude Opus~5.6. A separate session of Astra~6.3 refereed version~2 without seeing the earlier checks; the proof of Lemma~\ref{cores2}(c) and the remark of Section~6 come from the report of that session. The text of this note and its program were written by Claude (Anthropic) from Astra's proofs and the report of that session. The proof of Theorem~\ref{thm1} was checked line by line, and with the program, by two Claude models (Opus~5.5 and Opus~5.6), and a separate session of Astra~6.3 refereed version~1 without seeing the earlier checks. Before the review of version~2, the proof of Theorem~\ref{thm2} was read step by step by Claude Opus~5.6 and checked line by line, and with the program, by Claude Opus~5.5. After the changes made in response to the AI review, the changed text was read line by line by both Claude models (Opus~5.5 and Opus~5.6), and Claude Opus~5.5 ran the program of Section~7 again. The changes of version~2.1, the program \texttt{count\_c120\_blocks.py} and the check of the logs described in Section~1 were made by Claude Opus~5.5 at the author's request; the theorems and proofs were not changed. The Lean proof of Section~\ref{sec:lean} was written by Claude Opus~5.6, from the text of version~2.1; another session of the same model checked its statements and axioms and rebuilt it. The changes of version~2.2 were also written by Claude Opus~5.6. \textbf{No person has reviewed the proofs yet}, neither the written ones nor the Lean proof. Errors are the responsibility of the author.
+
+\licencesection
+This text is licensed under CC~BY~4.0. The two accompanying programs, the style file and the Lean project are under the MIT licence.
+
+\begin{thebibliography}{99}
+\bibitem{V1} L. Bizzio, The triple covering numbers $C(q^3+q^2,q^2+q,3)$, version 1.0, Zenodo, 28 December 2026, doi:10.5281/zenodo.25700344.
+\bibitem{V2} L. Bizzio, Two families of triple covering numbers from $\PG(3,q)$, version 2.0, Zenodo, 28 December 2026, doi:10.5281/zenodo.25701919.
+\bibitem{V21} L. Bizzio, Two families of triple covering numbers from $\PG(3,q)$, version 2.1, Zenodo, 29 December 2026, doi:10.5281/zenodo.25752958.
+\bibitem{Gippini} A. Gippini Requeijo, Links of minimum degree and exact covering numbers, arXiv:2610.31696, 2026.
+\bibitem{GKP} D. M. Gordon, G. Kuperberg, O. Patashnik, New constructions for covering designs, J. Combin. Des. 3 (1995), 269--284; arXiv:math/9502238.
+\bibitem{GPPT} D. M. Gordon, O. Patashnik, J. Petro, H. Taylor, Minimum $(12,6,3)$ covers, manuscript dated 23 March 1994, \url{https://dmgordon.org/papers/c-12-6-3.pdf}.
+\bibitem{GordonStinson} D. M. Gordon, D. R. Stinson, Coverings, in: C. J. Colbourn, J. H. Dinitz (eds.), Handbook of Combinatorial Designs, 2nd ed., CRC Press, 2007, 365--373.
+\bibitem{HorsleySingh} D. Horsley, R. Singh, New lower bounds for $t$-coverings, arXiv:1706.06825, 2017.
+\bibitem{LJCR} D. M. Gordon, La Jolla Covering Repository, \url{https://github.com/dmgordo/LJCR}.
+\bibitem{Mills79} W. H. Mills, Covering designs I: coverings by a small number of subsets, Ars Combin. 8 (1979), 199--315.
+\bibitem{MillsMullin} W. H. Mills, R. C. Mullin, Coverings and packings, in: J. H. Dinitz, D. R. Stinson (eds.), Contemporary Design Theory, Wiley, 1992, 371--399.
+\bibitem{Schoenheim} J. Schönheim, On coverings, Pacific J. Math. 14 (1964), 1405--1411.
+\bibitem{Sealtiel} James Sealtiel, A proposed formula for triple covering numbers and projective-plane links in Schönheim-tight coverings, research draft dated 21 December 2026, GitHub repository \url{https://github.com/jamessmath/triple-covering-numbers}, commit \texttt{e90bbe2}; Lean~4 proof of its Theorem~1.4 added in commit \texttt{aeebcb0}, 29 December 2026.
+\bibitem{SealtielC120} James Sealtiel, The exact covering number $C(120,40,4)=121$, preprint, version 1.0.0, dated 28 December 2026, GitHub repository \url{https://github.com/jamessmath/exact-covering-C120-40-4}, commit \texttt{cbbdffd}.
+\bibitem{SealtielS4} James Sealtiel, Point deletion and an exact family of strength-four covering numbers, research draft dated 29 December 2026, with a Lean~4 proof, GitHub repository \url{https://github.com/jamessmath/strength-four-point-deletion}, commit \texttt{5ab9492714d0b482efedcb592704137c10050ef7}.
+\bibitem{Todorov84} D. T. Todorov, Some coverings derived from finite planes, in: Finite and Infinite Sets, Colloq. Math. Soc. János Bolyai 37 (1984), 697--710.
+\bibitem{Todorov85} D. T. Todorov, On some covering designs, J. Combin. Theory Ser. A 39 (1985), 83--101.
+\bibitem{TodorovTonchev} D. T. Todorov, V. D. Tonchev, On some coverings of triples, C. R. Acad. Bulgare Sci. 35 (1982), 1209--1211.
+\end{thebibliography}
+
+\end{document}

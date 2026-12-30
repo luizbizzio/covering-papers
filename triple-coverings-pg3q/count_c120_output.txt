@@ -1,0 +1,5 @@
+file: blocks.txt
+sha256: 65f238cb4e1fd619a7f1ad66dc6a89785c7a6797a0a6973bdf367530c392a347
+blocks: 121, each with 40 distinct points of 1..120, all different
+4-subsets: 8214570, covered 8214570, uncovered 0
+COVERING: (120,40,4) with 121 blocks

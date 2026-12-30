@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the note with its DOI."
+title: "Two families of triple covering numbers from PG(3,q)"
+authors:
+  - family-names: "Bizzio"
+    given-names: "Luiz"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0007-3653-0926"
+version: "2.2"
+date-released: "2026-12-30"
+doi: "10.5281/zenodo.25772396"
+license:
+  - CC-BY-4.0
+  - MIT
+repository-code: "https://github.com/luizbizzio/covering-papers"
+keywords:
+  - covering design
+  - covering number
+  - finite geometry
+  - Lean 4
+preferred-citation:
+  type: article
+  title: "Two families of triple covering numbers from PG(3,q)"
+  authors:
+    - family-names: "Bizzio"
+      given-names: "Luiz"
+      affiliation: "Independent Researcher"
+      orcid: "https://orcid.org/0009-0007-3653-0926"
+  publisher:
+    name: "Zenodo"
+  version: "2.2"
+  date-published: "2026-12-30"
+  year: 2026
+  doi: "10.5281/zenodo.25772396"
+  url: "https://doi.org/10.5281/zenodo.25772396"

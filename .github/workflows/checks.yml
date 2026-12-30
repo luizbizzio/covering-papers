@@ -1,0 +1,74 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  files:
+    name: hashes and check programs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: triple-coverings-pg3q
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: SHA256SUMS of the published files
+        run: sha256sum -c SHA256SUMS
+
+      - name: The folder lean/ is the content of lean-pg3q.zip
+        run: |
+          mkdir "$RUNNER_TEMP/zip"
+          unzip -q lean-pg3q.zip -d "$RUNNER_TEMP/zip"
+          diff -r "$RUNNER_TEMP/zip/triple-coverings-pg3q-lean" lean
+
+      - name: check_paper.py, compared with check_output.txt
+        run: |
+          python3 -I -B check_paper.py --qmax 400 --qmax-local 9 --coverings 3,4,5 > "$RUNNER_TEMP/check_output.txt"
+          tr -d '\r' < check_output.txt | diff - "$RUNNER_TEMP/check_output.txt"
+
+      - name: count_c120_blocks.py, compared with count_c120_output.txt
+        run: |
+          here="$PWD"
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o blocks.txt https://raw.githubusercontent.com/jamessmath/exact-covering-C120-40-4/cbbdffdfc36dd8e633e00ee7162ef63a6583b85e/blocks.txt
+          python3 -I -B "$here/count_c120_blocks.py" blocks.txt > count_c120_output.txt
+          tr -d '\r' < "$here/count_c120_output.txt" | diff - count_c120_output.txt
+
+      - name: lean/checks/constants.py
+        run: test "$(python3 -I -B lean/checks/constants.py)" = ok
+
+  lean:
+    name: Lean build and axiom check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build with the Mathlib cache
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c   # v1.8.0
+        with:
+          lake-package-directory: triple-coverings-pg3q/lean
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: true
+          test: false
+          lint: false
+
+      - name: Axiom check (Axioms.lean fails if an axiom list changes)
+        working-directory: triple-coverings-pg3q/lean
+        run: lake env lean TripleCoverings/Axioms.lean
+
+      - name: No source file changed during the build
+        run: git diff --exit-code
