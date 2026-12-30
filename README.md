@@ -12,6 +12,10 @@ Papers by Luiz Bizzio on covering designs, with their formal proofs and check pr
 
 **Zenodo has the published version of record.** The files here are byte for byte the files of the Zenodo record; each folder has a `SHA256SUMS` file. The DOI of version 2.2 is [10.5281/zenodo.25772396](https://doi.org/10.5281/zenodo.25772396); the DOI for all versions, [10.5281/zenodo.25700343](https://doi.org/10.5281/zenodo.25700343), always opens the latest one.
 
+### Joint work
+
+*Point and line deletion in PG(4,q): exact covering numbers of strength four*, Luiz Bizzio and James Sealtiel, 30 December 2026. For every integer q ≥ 3, C(q⁴+q³+q²+q, q³+q²+q+1, 4) and C(q⁴+q³+q², q³+q²+q, 4) are at least q⁴+q³+q²+q+1, with equality when q is a prime power; with proofs in Lean 4. On Hexagon: [hexagon:2612.12181](https://hexagonmath.org/2612.12181). The paper, the Lean projects and the AI disclosure are in their own repository: [strength-four-coverings-pg4q](https://github.com/luizbizzio/strength-four-coverings-pg4q).
+
 ## Checks
 
 On every push, [GitHub Actions](.github/workflows/checks.yml) checks the `SHA256SUMS` files, runs the check programs and compares their output with the stored output, checks that the Lean folder is the content of the published zip file, and builds the Lean project, which fails if a proof uses an axiom other than the three standard ones.
