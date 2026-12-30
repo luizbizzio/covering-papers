@@ -29,6 +29,10 @@ The proofs were found and written by AI systems, under the direction of the auth
 
 The texts of the papers are under CC BY 4.0; the programs, the style file and the Lean projects are under the MIT licence. Details: [LICENSE.md](LICENSE.md).
 
+## Contributing
+
+Errors, references and independent checks are welcome: [CONTRIBUTING.md](CONTRIBUTING.md). Vulnerabilities: [SECURITY.md](SECURITY.md).
+
 ## How to cite
 
 Cite the paper with its DOI, as given in [CITATION.cff](CITATION.cff).
