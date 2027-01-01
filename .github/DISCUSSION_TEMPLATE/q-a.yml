@@ -1,0 +1,13 @@
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      placeholder: Why is this step true?
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Paper, version and place
+      placeholder: PG(3,q) paper, version 2.2, Section 4

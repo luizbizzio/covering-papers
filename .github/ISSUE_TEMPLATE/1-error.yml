@@ -1,0 +1,19 @@
+name: Error in a paper
+description: In a proof, a statement or a reference.
+labels:
+  - bug
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Paper, version and place
+      placeholder: Two families of triple covering numbers from PG(3,q), version 2.2, Section 4
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What is wrong, and why?
+      description: A counterexample or the output of a checker helps most. If an AI tool helped, say which one.
+    validations:
+      required: true
